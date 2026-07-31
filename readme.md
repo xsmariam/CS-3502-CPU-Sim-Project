@@ -1,94 +1,47 @@
-# CPU-Simulator using Windows Forms
-
-This project provides a Windows Forms application that demonstrates common CPU scheduling algorithms through an interactive graphical interface. Each algorithm prompts for basic input and displays the resulting waiting or turnaround times using message boxes and on-screen tables.
-
-**Fork maintained by Chris Regan** - Original creator: Francis (used with permission)
-
-## Project status
-
-The simulator is functional but still a work in progress. Currently the following scheduling strategies are available:
-
-| Algorithm | Method | Notes |
-|-----------|--------|-------|
-| First Come First Serve | `Algorithms.RunFirstComeFirstServe` | Processes are executed in order of arrival. |
-| Shortest Job First | `Algorithms.RunShortestJobFirst` | Jobs are sorted by burst time before execution. |
-| Priority Scheduling | `Algorithms.RunPriorityScheduling` | User supplies a priority value for each job. |
-| Round Robin | `Algorithms.RunRoundRobin` | Requires a quantum time parameter. |
-
-Additional algorithms can easily be added by extending `Algorithms.cs`.
+# CPU Scheduling Simulator
 
 ## Requirements
 
-- Windows operating system
-- .NET 8.0 SDK or newer
-- Visual Studio 2022 or VS Code with C# extensions
+- .NET 10 SDK (or the version specified in `CpuScheduler.Console.csproj`)
+- Git (optional, for cloning the repository)
 
-## How to run
-
-### Using Visual Studio
+## Build Instructions
 
 1. Clone the repository:
-
-   ```bash
-   git clone git@github.com:iAmGiG/CS-3502-CPU-Sim-Project-StartingPoint.git
-   ```
-
-2. Open `CpuScheduler.sln` in Visual Studio 2022
-3. Press F5 to build and run the application
-
-### Using VS Code
-
-1. Clone the repository:
-
-   ```bash
-   git clone git@github.com:iAmGiG/CS-3502-CPU-Sim-Project-StartingPoint.git
-   ```
-
-2. Install the C# Dev Kit extension in VS Code
-
-3. Open the project folder in VS Code
-
-4. **Option A - Using the Debugger (Recommended):**
-   - Press **F5** or go to Run & Debug panel
-   - Select ".NET Core Launch (console)" configuration
-   - This will build and launch the Windows Forms app with debugging support
-
-5. **Option B - Using Terminal (May have termination issues):**
-
-   ```bash
-   dotnet build
-   dotnet run --project CpuScheduler/CpuScheduler.csproj
-   ```
-
-   **Note:** Windows Forms apps may not terminate cleanly in VS Code's integrated terminal
-
-6. **Option C - Run the Built Executable Directly:**
-
-   ```bash
-   dotnet build
-   # Then navigate to: CpuScheduler/bin/Debug/net8.0-windows/CpuScheduler.exe
-   # Double-click the .exe file or run from command prompt
-   ```
-
-### Using .NET CLI
-
-From the project root directory:
 
 ```bash
-# Build the project
-dotnet build
-
-# Run the application
-dotnet run --project CpuScheduler/CpuScheduler.csproj
+git clone <repository-url>
+cd CS-3502-CPU-Sim-Project/CpuScheduler.Console
 ```
 
-## Usage
+2. Restore project dependencies:
 
-1. Enter the desired number of processes
-2. Choose a scheduling algorithm from the interface
-3. The app will prompt for additional values as needed (burst time, priority, quantum time, etc.)
-4. View the results in the display table showing waiting times and turnaround times
+```bash
+dotnet restore
+```
 
-### License
+3. Build the project:
 
-This project is licensed under the terms of the [MIT license](LICENSE.txt).
+```bash
+dotnet build
+```
+
+4. Run the simulator:
+
+```bash
+dotnet run
+```
+
+## Project Structure
+
+- **SchedulingAlgorithms.cs** – Implements FCFS, SJF, Priority, Round Robin, SRTF, and HRRN scheduling algorithms.
+- **MetricsCalculator.cs** – Computes average waiting time, turnaround time, response time, CPU utilization, and throughput.
+- **WorkloadGenerator.cs** – Generates CPU-bound, I/O-bound, and mixed workloads.
+- **AlgorithmRanker.cs** – Ranks scheduling algorithms based on performance metrics.
+- **CsvExporter.cs** – Exports simulation results to CSV files.
+- **Models/** – Contains the data models used by the simulator.
+- **Program.cs** – Entry point that runs all workload simulations.
+
+## Output
+
+Running the simulator generates CSV files containing performance metrics for each workload in the `results` directory.
